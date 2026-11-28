@@ -38,7 +38,7 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 
 > These are workplace projects. Code and data are internal, so each is shared as a write-up of the problem, approach and outcome, with no confidential data.
 >
-> **Note:** Process maps are simplified illustrations of each workflow. Any snapshots shown are built on dummy data and contain no real student, staff or University data.
+> **Note:** Process maps are simplified illustrations of each workflow. Snapshots use test or sample data; where a dashboard runs on live data, figures and personal details are blurred. No real student or staff details are shown.
 
 ---
 
@@ -67,7 +67,17 @@ flowchart LR
     G --> H{"Validated against<br/>old version"}
 ```
 
-<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/handshake.png) -->
+**Snapshots**
+
+<img src="images/handshake-sql-database.png" alt="Fabric SQL database preserving historical data (development copy on Microsoft sample data)" width="100%">
+
+*Fabric SQL database, development copy on Microsoft sample data*
+
+<img src="images/appointments-yoy.png" alt="Rebuilt Appointments dashboard (figures blurred)" width="100%">
+
+<img src="images/fairs-dashboard.png" alt="Rebuilt Fairs dashboard (figures blurred)" width="100%">
+
+*Two of the 64 rebuilt dashboards, with live figures blurred*
 
 **Outcome:** Delivered within the 10-week window. The University kept its full history of careers data in one automated platform alongside live data, and department operations continued without a reporting gap, with every dashboard validated against the old version.
 <!-- TODO: add data volume (rows / years preserved), refresh schedule, and who uses the dashboards -->
@@ -96,7 +106,11 @@ flowchart LR
     E --> F["Like-for-like<br/>year-on-year reporting"]
 ```
 
-<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/year-on-year.png) -->
+**Snapshot**
+
+<img src="images/appointments-cumulative.png" alt="Cumulative appointments by academic day (figures blurred)" width="100%">
+
+*Academic-day index comparing each year at the same point in the term, with live figures blurred*
 
 **Outcome:** Like-for-like year-on-year trends that leadership can trust across terms and years.
 
@@ -125,7 +139,11 @@ flowchart LR
     G["Follow-up emails"] -->|matched by tracking ID| C
 ```
 
-<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/request-portal.png) -->
+**Snapshot**
+
+<img src="images/request-portal-flow.png" alt="Power Automate request portal flow" width="45%">
+
+*The Power Automate flow behind the portal*
 
 **Outcome:** Every request gets an ID, a folder and a confirmation, with no manual filing.
 
@@ -153,7 +171,11 @@ flowchart LR
     E --> F
 ```
 
-<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/operations-dashboard.png) -->
+**Snapshot**
+
+<img src="images/operations-dashboard.png" alt="Executive dashboard (request details blurred)" width="100%">
+
+*Executive dashboard, with request-level details blurred*
 
 **Outcome:** Senior executives now have live, transparent insight into demand, delivery and capacity, which they use to inform decisions.
 <!-- TODO: add requests tracked to date, or an example decision the dashboard informed -->
@@ -190,7 +212,19 @@ flowchart LR
     Before -.->|migration| After
 ```
 
-<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/case-management.png) -->
+**Snapshots**
+
+<img src="images/oscca-case-app.png" alt="Model-driven Power App case overview (test data)" width="100%">
+
+*Model-driven Power App: case overview (pilot, test data)*
+
+<img src="images/oscca-case-dashboard.png" alt="Power BI case dashboard (test data)" width="100%">
+
+*Power BI caseload dashboard (pilot, test data)*
+
+<img src="images/oscca-lakehouse.png" alt="Fabric Lakehouse case tables (test data)" width="100%">
+
+*Fabric Lakehouse holding the case tables (pilot, test data)*
 
 **Outcome:** The head of department approved the move to Dataverse, replacing a system in use for a decade. The prototype, legacy data migration and a testing-and-recommendation paper are in progress.
 
