@@ -38,7 +38,7 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 
 > These are workplace projects. Code and data are internal, so each is shared as a write-up of the problem, approach and outcome, with no confidential data.
 >
-> **Note:** Process maps are simplified illustrations of each workflow. Snapshots use test or sample data; where a dashboard runs on live data, figures and personal details are blurred. No real student or staff details are shown.
+> **Note:** Process maps are simplified illustrations of each workflow. Snapshots use test data, Microsoft sample data, or recreations of the dashboards built with synthetic (made-up) data, as labelled under each image. No real student, staff or University figures are shown.
 
 ---
 
@@ -73,11 +73,27 @@ flowchart LR
 
 *Fabric SQL database, development copy on Microsoft sample data*
 
-<img src="images/appointments-yoy.png" alt="Rebuilt Appointments dashboard (figures blurred)" width="100%">
+<img src="images/synthetic-appointments-yoy.png" alt="Appointments dashboard, recreated with synthetic data" width="100%">
 
-<img src="images/fairs-dashboard.png" alt="Rebuilt Fairs dashboard (figures blurred)" width="100%">
+*Appointments: year-on-year summary*
 
-*Two of the 64 rebuilt dashboards, with live figures blurred*
+<img src="images/synthetic-fairs.png" alt="Fairs dashboard, recreated with synthetic data" width="100%">
+
+*Fairs: attendee breakdown*
+
+<img src="images/synthetic-events.png" alt="Events dashboard, recreated with synthetic data" width="100%">
+
+*Events: bookings and attendance*
+
+<img src="images/synthetic-employers-jobs.png" alt="Employers and jobs dashboard, recreated with synthetic data" width="100%">
+
+*Employers and jobs*
+
+<img src="images/synthetic-feedback.png" alt="User feedback dashboard, recreated with synthetic data" width="100%">
+
+*User feedback*
+
+*Dashboards from the rebuild, recreated with synthetic (made-up) data. Layouts are simplified and no figures are real.*
 
 **Outcome:** Delivered within the 10-week window. The University kept its full history of careers data in one automated platform alongside live data, and department operations continued without a reporting gap, with every dashboard validated against the old version.
 <!-- TODO: add data volume (rows / years preserved), refresh schedule, and who uses the dashboards -->
@@ -108,9 +124,15 @@ flowchart LR
 
 **Snapshot**
 
-<img src="images/appointments-cumulative.png" alt="Cumulative appointments by academic day (figures blurred)" width="100%">
+<img src="images/synthetic-appointments-cumulative.png" alt="Cumulative appointments by academic day, recreated with synthetic data" width="100%">
 
-*Academic-day index comparing each year at the same point in the term, with live figures blurred*
+*Academic-day index: each year compared at the same point in the academic year*
+
+<img src="images/synthetic-yoy-stem.png" alt="STEM vs non-STEM year-on-year view, recreated with synthetic data" width="100%">
+
+*STEM vs non-STEM comparison at the same academic day*
+
+*Recreated with synthetic (made-up) data; no figures are real.*
 
 **Outcome:** Like-for-like year-on-year trends that leadership can trust across terms and years.
 
@@ -173,9 +195,9 @@ flowchart LR
 
 **Snapshot**
 
-<img src="images/operations-dashboard.png" alt="Executive dashboard (request details blurred)" width="100%">
+<img src="images/synthetic-operations-dashboard.png" alt="Executive dashboard, recreated with synthetic data" width="100%">
 
-*Executive dashboard, with request-level details blurred*
+*Executive dashboard, recreated with synthetic data; requester names are placeholders*
 
 **Outcome:** Senior executives now have live, transparent insight into demand, delivery and capacity, which they use to inform decisions.
 <!-- TODO: add requests tracked to date, or an example decision the dashboard informed -->
