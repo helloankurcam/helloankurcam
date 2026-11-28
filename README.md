@@ -39,6 +39,8 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 | 7 | [Operational Value Index for UK higher education](#7-operational-value-index-for-uk-higher-education) | Research, risk modelling | 🟡 In progress |
 
 > These are workplace projects. Code and data are internal, so each is shared as a write-up of the problem, approach and outcome, with no confidential data.
+>
+> **Note:** Process maps are simplified illustrations of each workflow. Any snapshots shown are built on dummy data and contain no real student, staff or University data.
 
 ---
 
@@ -53,6 +55,21 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 - Planned the rebuild around dependencies, using a priority-tiered progress register so the dashboards that operations relied on most came first, each tracked through build, review and validation
 - Diagnosed and fixed model issues introduced by the new platform, such as inactive relationships and filter directions that left visuals blank
 - Resolved identifier mismatches between Handshake's internal IDs and legacy University IDs so demographic and engagement data joined correctly
+
+**Process map**
+
+```mermaid
+flowchart LR
+    A["Legacy Handshake data"] --> B[("SQL database<br/>relational model")]
+    C["New Handshake platform<br/>live data"] --> D["Fabric pipeline<br/>automated"]
+    B --> D
+    D --> E[("Fabric Lakehouse<br/>historical + live")]
+    E --> F["Power BI semantic models<br/>fixed relationships and IDs"]
+    F --> G["64 dashboards<br/>rebuilt in priority tiers"]
+    G --> H{"Validated against<br/>old version"}
+```
+
+<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/handshake.png) -->
 
 **Outcome:** Delivered within the 10-week window. The University kept its full history of careers data in one automated platform alongside live data, and department operations continued without a reporting gap, with every dashboard validated against the old version.
 <!-- TODO: add data volume (rows / years preserved), refresh schedule, and who uses the dashboards -->
@@ -70,6 +87,19 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 - Handled schema drift with an upstream append in Power Query, so historical files pass through the same cleaning steps as current ones
 - Built an academic-day index (1 October to 30 September) in DAX so each term is compared with the same point in previous years
 
+**Process map**
+
+```mermaid
+flowchart LR
+    A["Consult frontline teams<br/>on how data is recorded"] --> B["Historical and current files"]
+    B --> C["Power Query<br/>upstream append + cleaning"]
+    C --> D["Classify STEM at school level<br/>exclude distorting streams"]
+    D --> E["DAX academic-day index<br/>1 Oct to 30 Sep"]
+    E --> F["Like-for-like<br/>year-on-year reporting"]
+```
+
+<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/year-on-year.png) -->
+
 **Outcome:** Like-for-like year-on-year trends that leadership can trust across terms and years.
 
 ---
@@ -83,6 +113,21 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 - Sent each posting to an LLM with the service's vetting rules (for example MLM schemes, requests for upfront payments or bank details, vague descriptions), returning a structured JSON decision, confidence score and one-line reason
 - Triaged results into approve, flag and reject lists, with staff keeping the final decision
 - Evaluated the model statistically: analysed missing-field patterns as a risk signal, and tested accuracy against a baseline with a hypothesis test
+
+**Process map**
+
+```mermaid
+flowchart LR
+    A["Handshake API<br/>pending postings"] --> B["Python pipeline"]
+    B --> C["LLM with vetting rules"]
+    C --> D["JSON decision<br/>confidence + reason"]
+    D --> E{"Triage"}
+    E -->|Approve| F["Staff final decision"]
+    E -->|Flag| F
+    E -->|Reject| F
+```
+
+<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/job-screening.png) -->
 
 **Outcome:** Staff review flagged exceptions instead of reading every posting, with a human approving every action.
 <!-- TODO: add measured accuracy, number of postings screened, and review time saved -->
@@ -100,6 +145,20 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 - Sent confirmation emails from the shared mailbox, so replies return to the team rather than to individuals
 - Matched follow-up emails to their request by tracking ID, using a trigger condition that scales to any number of requests
 
+**Process map**
+
+```mermaid
+flowchart LR
+    A["Microsoft Forms<br/>request"] --> B["Power Automate<br/>shared mailbox trigger"]
+    B --> C["SharePoint folder<br/>with tracking ID"]
+    B --> D["Attachments moved<br/>from OneDrive"]
+    B --> E["Request email<br/>archived as HTML"]
+    B --> F["Confirmation email<br/>from shared mailbox"]
+    G["Follow-up emails"] -->|matched by tracking ID| C
+```
+
+<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/request-portal.png) -->
+
 **Outcome:** Every request gets an ID, a folder and a confirmation, with no manual filing.
 
 ---
@@ -112,6 +171,21 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 - Built a Power BI dashboard on the portal's data: total requests, completed vs in-progress KPIs, status breakdown, monthly trends and workload by team member
 - Locked headline KPIs with edit interactions so totals stay consistent while other visuals cross-filter
 - Added estimated vs actual time tracking, with variance measures in DAX to support capacity planning
+
+**Process map**
+
+```mermaid
+flowchart LR
+    A["Request portal data"] --> B["Power BI data model"]
+    B --> C["KPIs: total, completed,<br/>in progress"]
+    B --> D["Status, monthly trends,<br/>workload by person"]
+    B --> E["Estimated vs actual time<br/>DAX variance"]
+    C --> F["Senior executives"]
+    D --> F
+    E --> F
+```
+
+<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/operations-dashboard.png) -->
 
 **Outcome:** Senior executives now have live, transparent insight into demand, delivery and capacity, which they use to inform decisions.
 <!-- TODO: add requests tracked to date, or an example decision the dashboard informed -->
@@ -129,6 +203,26 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 - Proposed moving to Dataverse; set up a Dev environment and am building a model-driven app with automated survey intake
 - Designing a database to hold 10 years of legacy case data in the new structure, so historical cases stay searchable and reportable alongside new ones
 - Scoped a phased pilot: internal cases first, external cases once the system is stable
+
+**Process map**
+
+```mermaid
+flowchart LR
+    subgraph Before["Legacy setup, about 10 years"]
+        A1["10 survey intake forms"] --> A2[("Access database")]
+        A2 --> A3["SharePoint folder per case"]
+        A2 --> A4["Mail-merge letters"]
+    end
+    subgraph After["New platform, in progress"]
+        B1["Survey intake<br/>automated"] --> B2[("Dataverse<br/>single linking key")]
+        B3[("Legacy case archive")] --> B2
+        B2 --> B4["Model-driven Power App"]
+        B2 --> B5["Reporting"]
+    end
+    Before -.->|migration| After
+```
+
+<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/case-management.png) -->
 
 **Outcome:** The head of department approved the move to Dataverse, replacing a system in use for a decade. The prototype, legacy data migration and a testing-and-recommendation paper are in progress.
 
