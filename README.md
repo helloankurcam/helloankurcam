@@ -2,7 +2,7 @@
 
 **Research & Data Analyst at the University of Cambridge** · building data platforms, dashboards and automation that replace manual processes in higher education.
 
-I take messy, multi-source operational data, from legacy spreadsheets to live system feeds, and turn it into reliable, automated reporting. My work spans the Microsoft data stack end to end: Fabric lakehouses and SQL at the back, Power Automate pipelines in the middle, and Power BI at the front, with Python and LLM APIs where they fit.
+I take messy, multi-source operational data, from legacy spreadsheets to live system feeds, and turn it into reliable, automated reporting. My work spans the Microsoft data stack end to end: Fabric lakehouses and SQL at the back, Power Automate pipelines in the middle, and Power BI at the front.
 
 📍 Cambridge, UK · ✉️ ankur11sharma25@gmail.com
 
@@ -13,16 +13,15 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 ![Microsoft Fabric](https://img.shields.io/badge/Microsoft%20Fabric-117865?style=flat)
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=microsoftsqlserver&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
 ![Power Automate](https://img.shields.io/badge/Power%20Automate-0066FF?style=flat&logo=powerautomate&logoColor=white)
 ![Power Apps](https://img.shields.io/badge/Power%20Apps-742774?style=flat&logo=powerapps&logoColor=white)
 ![Dataverse](https://img.shields.io/badge/Dataverse-088142?style=flat)
 ![SharePoint](https://img.shields.io/badge/SharePoint-0078D4?style=flat&logo=microsoftsharepoint&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?style=flat&logo=microsoftexcel&logoColor=white)
 
-**Languages:** DAX · Power Query M · SQL · Python · VBA
-**Platforms:** Microsoft Fabric (Lakehouse, SQL database, pipelines) · Power Platform · SharePoint · REST APIs · LLM APIs
-**Currently:** deepening SQL and Python · Microsoft PL-300 *(target: Jan 2027)*
+**Languages:** DAX · Power Query M · SQL · VBA
+**Platforms:** Microsoft Fabric (Lakehouse, SQL database, pipelines) · Power Platform · SharePoint · REST APIs
+**Currently:** deepening SQL · Microsoft PL-300 *(target: Jan 2027)*
 
 ---
 
@@ -32,11 +31,10 @@ I take messy, multi-source operational data, from legacy spreadsheets to live sy
 |---|---------|-------|--------|
 | 1 | [Handshake migration: data preservation, Fabric lakehouse and 64-dashboard rebuild](#1-handshake-migration-data-preservation-fabric-lakehouse-and-64-dashboard-rebuild) | SQL, Fabric Lakehouse, pipelines, Power BI, DAX | ✅ Done |
 | 2 | [Year-on-year reporting framework](#2-year-on-year-reporting-framework) | Power Query, DAX, research methods | 🟡 In progress |
-| 3 | [AI-assisted job posting screening](#3-ai-assisted-job-posting-screening) | Python, REST API, LLM, statistics | ✅ Done |
-| 4 | [Data and Digital Services request portal](#4-data-and-digital-services-request-portal) | Microsoft Forms, Power Automate, SharePoint, Outlook | ✅ Done |
-| 5 | [Operations dashboard for senior executives](#5-operations-dashboard-for-senior-executives) | Power BI, DAX, Power Automate | ✅ Done |
-| 6 | [Case management system modernisation](#6-case-management-system-modernisation-access--dataverse) | Dataverse, Power Apps, Access VBA, REST API | 🟡 In progress |
-| 7 | [Operational Value Index for UK higher education](#7-operational-value-index-for-uk-higher-education) | Research, risk modelling | 🟡 In progress |
+| 3 | [Data and Digital Services request portal](#3-data-and-digital-services-request-portal) | Microsoft Forms, Power Automate, SharePoint, Outlook | ✅ Done |
+| 4 | [Operations dashboard for senior executives](#4-operations-dashboard-for-senior-executives) | Power BI, DAX, Power Automate | ✅ Done |
+| 5 | [Case management system modernisation](#5-case-management-system-modernisation-access--dataverse) | Dataverse, Power Apps, Access VBA, REST API | 🟡 In progress |
+| 6 | [Operational Value Index for UK higher education](#6-operational-value-index-for-uk-higher-education) | Research, risk modelling | 🟡 In progress |
 
 > These are workplace projects. Code and data are internal, so each is shared as a write-up of the problem, approach and outcome, with no confidential data.
 >
@@ -104,37 +102,7 @@ flowchart LR
 
 ---
 
-## 3. AI-assisted job posting screening
-
-**Problem:** The Careers Service team manually reviewed every job posting that the platform's own checks held back, reading each description to spot scams and unsuitable roles.
-
-**What I did**
-- Built a Python pipeline that pulls pending postings from the Handshake API
-- Sent each posting to an LLM with the service's vetting rules (for example MLM schemes, requests for upfront payments or bank details, vague descriptions), returning a structured JSON decision, confidence score and one-line reason
-- Triaged results into approve, flag and reject lists, with staff keeping the final decision
-- Evaluated the model statistically: analysed missing-field patterns as a risk signal, and tested accuracy against a baseline with a hypothesis test
-
-**Process map**
-
-```mermaid
-flowchart LR
-    A["Handshake API<br/>pending postings"] --> B["Python pipeline"]
-    B --> C["LLM with vetting rules"]
-    C --> D["JSON decision<br/>confidence + reason"]
-    D --> E{"Triage"}
-    E -->|Approve| F["Staff final decision"]
-    E -->|Flag| F
-    E -->|Reject| F
-```
-
-<!-- Snapshot: add a screenshot built on dummy data here, e.g. ![Snapshot](images/job-screening.png) -->
-
-**Outcome:** Staff review flagged exceptions instead of reading every posting, with a human approving every action.
-<!-- TODO: add measured accuracy, number of postings screened, and review time saved -->
-
----
-
-## 4. Data and Digital Services request portal
+## 3. Data and Digital Services request portal
 
 **Problem:** Requests to the team arrived by scattered emails, with attachments landing in personal inboxes and OneDrive.
 
@@ -163,7 +131,7 @@ flowchart LR
 
 ---
 
-## 5. Operations dashboard for senior executives
+## 4. Operations dashboard for senior executives
 
 **Problem:** Senior executives had no transparent view of the team's request volumes, status or workload to base decisions on.
 
@@ -192,7 +160,7 @@ flowchart LR
 
 ---
 
-## 6. Case management system modernisation (Access → Dataverse)
+## 5. Case management system modernisation (Access → Dataverse)
 
 **Problem:** A university casework team had run case management on the same legacy setup for about 10 years: survey forms, a Microsoft Access database, per-case SharePoint folders and mail-merge letters. Data was duplicated across tools, ten intake forms each had different structures, and the database suffered file-locking with multiple users. Moving to a modern platform meant carrying a decade of case history with it.
 
@@ -228,7 +196,7 @@ flowchart LR
 
 ---
 
-## 7. Operational Value Index for UK higher education
+## 6. Operational Value Index for UK higher education
 
 **Idea:** A research paper proposing an Operational Value Index (OVI), a tool to help UK universities understand how to manage risk to their operations over the coming years.
 
@@ -239,7 +207,6 @@ flowchart LR
 ##  Next up
 
 - **Public-data SQL project:** a modelled SQL database on HESA open data, with analytical queries, published here with full code
-- **Open-source Python pipeline:** API → pandas → SQL → Power BI on public data, so the code behind my workplace projects can be shown in the open
 
 ---
 
